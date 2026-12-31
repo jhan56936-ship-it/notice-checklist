@@ -1,0 +1,41 @@
+name: iOS
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: macos-26
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - name: 추출·AI 로직 테스트
+        run: ./scripts/test-core.sh
+      - name: iOS 앱 빌드
+        run: |
+          xcodebuild build -project NoticeChecklist.xcodeproj -scheme NoticeChecklist \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath build CODE_SIGNING_ALLOWED=NO -quiet
+      - name: iPhone 시뮬레이터에서 실행
+        run: |
+          udid=$(xcrun simctl list devices available -j | jq -r '[.devices[][] | select(.name | startswith("iPhone"))][-1].udid')
+          xcrun simctl bootstatus "$udid" -b
+          xcrun simctl install "$udid" build/Build/Products/Debug-iphonesimulator/NoticeChecklist.app
+          xcrun simctl launch "$udid" com.noticechecklist.app
+          sleep 8
+          xcrun simctl spawn "$udid" launchctl list | grep com.noticechecklist.app
+          xcrun simctl io "$udid" screenshot screenshot.png
+      - uses: actions/upload-artifact@v7
+        with:
+          name: screenshot
+          path: screenshot.png
+          retention-days: 7

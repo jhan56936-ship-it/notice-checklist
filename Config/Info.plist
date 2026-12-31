@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDisplayName</key>
+	<string>안내문 정리</string>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>ko</string>
+	<key>CFBundleLocalizations</key>
+	<array><string>ko</string></array>
+	<key>NSCameraUsageDescription</key>
+	<string>종이 안내문을 찍어 글자를 읽는 데 사용해요.</string>
+	<key>NSCalendarsFullAccessUsageDescription</key>
+	<string>안내문 날짜를 캘린더에 넣고, 기존 일정과 겹치는지 확인하는 데 사용해요.</string>
+	<key>NSRemindersFullAccessUsageDescription</key>
+	<string>준비물과 제출 기한을 미리 알림에 넣고 완료 표시를 맞추는 데 사용해요.</string>
+	<key>BGTaskSchedulerPermittedIdentifiers</key>
+	<array><string>com.noticechecklist.app.refresh</string></array>
+	<key>UIBackgroundModes</key>
+	<array><string>fetch</string></array>
+	<key>UIApplicationSceneManifest</key>
+	<dict>
+		<key>UIApplicationSupportsMultipleScenes</key>
+		<false/>
+	</dict>
+	<key>UILaunchScreen</key>
+	<dict/>
+	<key>LSSupportsOpeningDocumentsInPlace</key>
+	<false/>
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
+	<key>CFBundleDocumentTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleTypeName</key>
+			<string>안내문</string>
+			<key>CFBundleTypeRole</key>
+			<string>Viewer</string>
+			<key>LSHandlerRank</key>
+			<string>Alternate</string>
+			<key>LSItemContentTypes</key>
+			<array><string>public.image</string><string>com.adobe.pdf</string><string>public.plain-text</string></array>
+		</dict>
+	</array>
+</dict>
+</plist>
