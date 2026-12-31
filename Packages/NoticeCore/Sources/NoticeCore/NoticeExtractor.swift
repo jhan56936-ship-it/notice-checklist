@@ -249,6 +249,7 @@ public struct NoticeExtractor: Sendable {
             (#"(?:담임\s*선생님|관리사무소|관리소|학교|교무실|행정실|접수처|원무과)(?:께|로|에|으로)\s+"#, ""),
             (#"(?:꼭|반드시|필히)\s+"#, ""),
             (#"(?:을|를)\s+(제출|신청|납부|접수|회신|반납|등록|예약|입금)"#, " $1"),
+            (#"(?:을|를)\s+보내\s*$"#, " 보내기"),
             (#"\s*(?:을|를|이|가|은|는)?\s*(?:실시|진행|예정|개최)?\s*$"#, ""),
             (#"\s+"#, " "),
         ]
@@ -339,7 +340,7 @@ public struct NoticeExtractor: Sendable {
               let range = sentence.range(of: #"(?:을|를|은|는)?\s*(?:꼭|반드시|필히|함께|미리)?\s*(?:지참|준비하|준비해|챙겨|가져오|가져와|구비)"#, options: .regularExpression)
         else { return [] }
         var object = String(sentence[..<range.lowerBound])
-        let lead = #"^.*(?:\s시에?는?|때에?는?|날에?는?|당일에?는?|께서는|에는|까지|하여|위해|경우|분은|학생은|,)\s+"#
+        let lead = #"^.*(?:\s시에?는?|때에?는?|날에?는?|당일에?는?|께서는|에는|까지|하여|시고|하고|위해|경우|분은|학생은|,)\s+"#
         if let prefix = object.range(of: lead, options: .regularExpression) {
             // 쉼표는 준비물끼리도 나누므로, 앞에 안내 문구가 있을 때만 잘라낸다.
             let head = object[prefix]

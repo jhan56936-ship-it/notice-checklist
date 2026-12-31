@@ -114,6 +114,30 @@ import Testing
         #expect(summary(notice, .event) == ["운동회 | 3월 10일(수) 오전 10시–오후 12시"])
     }
 
+    @Test func labelsWithoutColons() {
+        let notice = extractor.extract(from: """
+        학부모 공개수업 안내
+        일시 3월 19일(금) 14:00
+        장소 본관 3층 강당
+        회신서를 3월 16일(화)까지 보내 주세요.
+        대중교통을 이용해 주시고 실내화를 가져오시기 바랍니다.
+        """)
+        #expect(summary(notice, .event) == ["학부모 공개수업 | 3월 19일(금) 오후 2시"])
+        #expect(notice.items(of: .event).first?.location == "본관 3층 강당")
+        #expect(summary(notice, .deadline) == ["회신서 보내기 | 3월 16일(화)"])
+        #expect(summary(notice, .supply) == ["실내화"])
+    }
+
+    @Test func resultAnnouncementIsNotADeadline() {
+        let notice = extractor.extract(from: """
+        방과후학교 수강 신청 안내
+        가. 신청 기간: 2027. 3. 8.(월) 09:00 ~ 3. 10.(수) 17:00
+        나. 추첨 결과 발표: 3. 12.(금)
+        """)
+        #expect(summary(notice, .deadline) == ["방과후학교 수강 신청 | 3월 10일(수) 오후 5시"])
+        #expect(summary(notice, .event) == ["추첨 결과 발표 | 3월 12일(금)"])
+    }
+
     @Test func keepsWordsEndingInGwa() {
         #expect(NoticeExtractor.splitSupplies("사과 2개, 신분증과 도장") == ["사과 2개", "신분증", "도장"])
     }
